@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trdoc"
+version = "0.1.0"
+description = "Extract fields, line items and totals from Turkish e-Fatura and e-İrsaliye PDFs and scans"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Goktug Gulcan" }]
+requires-python = ">=3.10"
+dependencies = [
+    "pymupdf>=1.24",
+    "numpy>=1.24",
+    "rapidocr>=3.4",
+    "onnxruntime>=1.18",
+]
+keywords = ["ocr", "invoice", "e-fatura", "e-irsaliye", "turkish", "document-ai"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Natural Language :: Turkish",
+    "Topic :: Office/Business :: Financial :: Accounting",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "pillow>=10"]
+
+[project.scripts]
+trdoc = "trdoc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["ocr: runs the OCR model (slower)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B905"]
