@@ -8,7 +8,7 @@ on scanned or photographed pages, and it checks the result before handing it bac
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-<img src="examples/e-fatura-scan.png" width="420" align="right" alt="Sample scanned e-Fatura">
+<p align="center"><img src="examples/e-fatura-scan.png" width="520" alt="Sample scanned e-Fatura"></p>
 
 ```text
 $ trdoc extract examples/e-fatura-scan.png
@@ -28,10 +28,8 @@ e-fatura-scan.png  [e-Fatura, ocr]
   checks   ok
 ```
 
-The sample on the right is a noisy, slightly rotated scan. It takes about 3 seconds on a laptop CPU,
+The sample above is a noisy, slightly rotated scan. It takes about 3 seconds on a laptop CPU,
 with no GPU and no cloud API.
-
-<br clear="right">
 
 ## Why
 
