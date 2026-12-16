@@ -32,9 +32,17 @@ def main(argv: list[str] | None = None) -> int:
     vk.add_argument("numbers", nargs="+")
 
     args = ap.parse_args(argv)
+    _utf8_when_redirected()
     if args.command == "vkn":
         return _vkn(args.numbers)
     return _extract(args)
+
+
+def _utf8_when_redirected() -> None:
+    # on Windows a pipe or file gets the legacy code page, which has no Ş or İ
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and not stream.isatty():
+            stream.reconfigure(encoding="utf-8")
 
 
 def _vkn(numbers: list[str]) -> int:
